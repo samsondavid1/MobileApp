@@ -1,0 +1,120 @@
+.details-content {
+  --background: #f7f8fc;
+}
+
+.loading-box {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.summary-card {
+  margin-bottom: 16px;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  padding: 14px;
+}
+
+.poster-area {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.movie-poster,
+.person-image,
+.placeholder {
+  border-radius: 12px;
+}
+
+.movie-poster {
+  width: 150px;
+  height: 220px;
+  object-fit: cover;
+}
+
+.movie-copy h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.movie-copy p {
+  line-height: 1.6;
+  color: #374151;
+}
+
+.fav-button {
+  margin-top: 18px;
+}
+
+.people-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.person-row {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --background: transparent;
+}
+
+.thumb-wrap {
+  width: 78px;
+  min-width: 78px;
+  margin-right: 12px;
+}
+
+.person-image,
+.small-placeholder {
+  width: 78px;
+  height: 108px;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  background: #f4f5f8;
+  border: 1px dashed #b8c1cc;
+  color: #6b7280;
+}
+
+.person-row h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.person-row p {
+  margin: 0;
+  color: #4b5563;
+  white-space: normal;
+}
+
+.empty-box {
+  color: #6b7280;
+}
+
+@media (max-width: 720px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-area {
+    justify-content: flex-start;
+  }
+
+  .movie-poster {
+    width: 140px;
+    height: 205px;
+  }
+}

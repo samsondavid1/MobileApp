@@ -1,0 +1,112 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="openHome()" aria-label="Go home">
+        <ion-icon name="home" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Details Page</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="openFavourites()" aria-label="Open favourites">
+        <ion-icon name="heart" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="person-content ion-padding">
+  <ion-note color="danger" *ngIf="errorMessage">{{ errorMessage }}</ion-note>
+
+  <div class="loading-box" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading && person">
+    <ion-card class="person-card">
+      <div class="person-layout">
+        <div class="image-column">
+          <img
+            *ngIf="person.profile_path; else noPersonImage"
+            [src]="profileUrl(person.profile_path)"
+            [alt]="person.name"
+            class="person-image"
+          />
+          <ng-template #noPersonImage>
+            <div class="person-image placeholder">No image</div>
+          </ng-template>
+        </div>
+
+        <div class="details-column">
+          <h2>{{ person.name }}</h2>
+
+          <div class="detail-row" *ngIf="person.birthday">
+            <strong>DOB:</strong>
+            <span>{{ person.birthday | date: 'yyyy-MM-dd' }}</span>
+          </div>
+
+          <div class="detail-row" *ngIf="person.deathday">
+            <strong>DOD:</strong>
+            <span>{{ person.deathday | date: 'yyyy-MM-dd' }}</span>
+          </div>
+
+          <div class="detail-row" *ngIf="person.place_of_birth">
+            <strong>Place of Birth:</strong>
+            <span>{{ person.place_of_birth }}</span>
+          </div>
+
+          <div class="detail-row aka-block" *ngIf="hasAka()">
+            <strong>Also Known As:</strong>
+            <div class="aka-list">
+              <ion-chip *ngFor="let aka of person.also_known_as">
+                <ion-label>{{ aka }}</ion-label>
+              </ion-chip>
+            </div>
+          </div>
+
+          <div class="bio-block" *ngIf="person.biography">
+            <strong>Description:</strong>
+            <p>{{ person.biography }}</p>
+          </div>
+        </div>
+      </div>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Other Movies</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="empty-box" *ngIf="!otherMovies.length">No other movies available.</div>
+
+        <div class="movies-list" *ngIf="otherMovies.length">
+          <ion-item
+            button
+            detail="false"
+            lines="full"
+            class="movie-row"
+            *ngFor="let movie of otherMovies; trackBy: trackMovie"
+            (click)="openMovie(movie)"
+          >
+            <ion-label>
+              <h3>{{ movie.title }}</h3>
+            </ion-label>
+
+            <div slot="end" class="movie-thumb-wrap">
+              <img
+                *ngIf="movie.poster_path; else noThumb"
+                [src]="posterUrl(movie.poster_path)"
+                [alt]="movie.title"
+                class="movie-thumb"
+              />
+              <ng-template #noThumb>
+                <div class="movie-thumb placeholder small">No image</div>
+              </ng-template>
+            </div>
+          </ion-item>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+</ion-content>

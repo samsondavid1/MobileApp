@@ -1,0 +1,127 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="openHome()" aria-label="Go home">
+        <ion-icon name="home" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Movie Details</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="openFavourites()" aria-label="Open favourites">
+        <ion-icon name="heart" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="details-content ion-padding">
+  <ion-note color="danger" *ngIf="errorMessage">{{ errorMessage }}</ion-note>
+
+  <div class="loading-box" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading && movie">
+    <ion-card class="summary-card">
+      <div class="hero-layout">
+        <div class="poster-area">
+          <img
+            *ngIf="movie.poster_path; else moviePosterPlaceholder"
+            [src]="posterUrl(movie.poster_path)"
+            [alt]="movie.title"
+            class="movie-poster"
+          />
+          <ng-template #moviePosterPlaceholder>
+            <div class="movie-poster placeholder">No image</div>
+          </ng-template>
+        </div>
+
+        <div class="movie-copy">
+          <h2>{{ movie.title }}</h2>
+          <p>{{ movie.overview || 'No description available.' }}</p>
+
+          <ion-button color="primary" (click)="toggleFavourite()" expand="block" class="fav-button">
+            <ion-icon [name]="isFavourite ? 'heart-dislike' : 'heart'" slot="start"></ion-icon>
+            {{ isFavourite ? 'Remove From Favourites' : 'Add To Favourites' }}
+          </ion-button>
+        </div>
+      </div>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Cast</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="empty-box" *ngIf="!cast.length">No cast information available.</div>
+
+        <div class="people-list" *ngIf="cast.length">
+          <ion-item
+            button
+            detail="false"
+            lines="full"
+            class="person-row"
+            *ngFor="let member of cast; trackBy: trackCast"
+            (click)="openPerson(member.id)"
+          >
+            <div slot="start" class="thumb-wrap">
+              <img
+                *ngIf="member.profile_path; else castNoImage"
+                [src]="profileUrl(member.profile_path)"
+                [alt]="member.name"
+                class="person-image"
+              />
+              <ng-template #castNoImage>
+                <div class="person-image placeholder small-placeholder">No image</div>
+              </ng-template>
+            </div>
+
+            <ion-label>
+              <h3>{{ member.name }}</h3>
+              <p>{{ member.character || 'Cast member' }}</p>
+            </ion-label>
+          </ion-item>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Crew</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="empty-box" *ngIf="!crew.length">No crew information available.</div>
+
+        <div class="people-list" *ngIf="crew.length">
+          <ion-item
+            button
+            detail="false"
+            lines="full"
+            class="person-row"
+            *ngFor="let member of crew; trackBy: trackCrew"
+            (click)="openPerson(member.id)"
+          >
+            <div slot="start" class="thumb-wrap">
+              <img
+                *ngIf="member.profile_path; else crewNoImage"
+                [src]="profileUrl(member.profile_path)"
+                [alt]="member.name"
+                class="person-image"
+              />
+              <ng-template #crewNoImage>
+                <div class="person-image placeholder small-placeholder">No image</div>
+              </ng-template>
+            </div>
+
+            <ion-label>
+              <h3>{{ member.name }}</h3>
+              <p>{{ member.job || member.department || 'Crew member' }}</p>
+            </ion-label>
+          </ion-item>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+</ion-content>

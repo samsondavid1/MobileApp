@@ -1,0 +1,49 @@
+.favourites-content {
+  --background: #f7f8fc;
+}
+
+.favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 210px));
+  gap: 16px;
+}
+
+.fav-card {
+  margin: 0;
+}
+
+.fav-poster,
+.placeholder {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #f4f5f8;
+  border: 1px dashed #b8c1cc;
+  color: #6b7280;
+}
+
+.fav-card h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: #111827;
+}
+
+.fav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty-box {
+  padding: 32px 0;
+  text-align: center;
+  color: #6b7280;
+}
